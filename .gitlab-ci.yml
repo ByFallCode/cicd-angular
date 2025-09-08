@@ -19,7 +19,7 @@ build:
     - ls -al
   artifacts:
     paths:
-      - dist/browser
+      - dist
 
 deploy:
   stage: deploy
