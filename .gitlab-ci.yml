@@ -26,7 +26,7 @@ deploy:
   before_script:
     - ls -al
     - chmod 400 $PRIVATE_SSH_KEY
-  script:
+  # script:
     # - ssh -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no $SERVER_USERNAME@$SERVER_ADDRESS "mkdir -p $PROJECT_LOCATION/$PROJECT_NAME"
     # - scp -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no compose.yml  $SERVER_USERNAME@$SERVER_ADDRESS:$PROJECT_LOCATION/$PROJECT_NAME/compose.yml
     # - ssh -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no $SERVER_USERNAME@$SERVER_ADDRESS "docker network inspect $PROJECT_NETWORK > /dev/null 2>&1 || docker network create $PROJECT_NETWORK"
