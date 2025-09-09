@@ -1,7 +1,7 @@
 image: node:20
 variables:
-  PROJECT_LOCATION: /var/www
-  PROJECT_NAME: tutorial
+  PROJECT_LOCATION: /var/www/tutorial
+  PROJECT_NAME: test-cicd-angular
   PROJECT_VERSION: latest
 
 stages:
@@ -30,8 +30,8 @@ deploy:
     - chmod 400 $PRIVATE_SSH_KEY
   script:
     - mv dist/$PROJECT_NAME/browser public  # Move built files to 'public' for GitLab Pages
-    - ssh -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no $SERVER_USERNAME@$SERVER_ADDRESS "mkdir -p $PROJECT_LOCATION/$PROJECT_NAME"
-    - scp -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no -r public/browser/.  $SERVER_USERNAME@$SERVER_ADDRESS:$PROJECT_LOCATION/$PROJECT_NAME
+    - ssh -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no $SERVER_USERNAME@$SERVER_ADDRESS "mkdir -p $PROJECT_LOCATION"
+    - scp -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no -r public/browser/.  $SERVER_USERNAME@$SERVER_ADDRESS:$PROJECT_LOCATION
     
   artifacts:
     paths:
