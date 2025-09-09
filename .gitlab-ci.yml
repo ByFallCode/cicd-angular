@@ -25,7 +25,6 @@ deploy:
   stage: deploy
   before_script:
     -ls -al
-    - chmod 400 $PRIVATE_SSH_KEY
   script:
     - ssh -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no $SERVER_USERNAME@$SERVER_ADDRESS "mkdir -p $PROJECT_LOCATION/$PROJECT_NAME"
     - scp -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no dist/$PROJECT_NAME/browser  $SERVER_USERNAME@$SERVER_ADDRESS:$PROJECT_LOCATION/$PROJECT_NAME
