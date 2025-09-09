@@ -4,25 +4,35 @@ variables:
   PROJECT_NAME: test-cicd-angular
   PROJECT_VERSION: latest
 
-
-
 stages:
   - build
   - deploy
 
-build:
+build_job:
   stage: build
-  before_script:
-    - npm ci
+  image: node:current-alpine
   script:
-    - npm run build
-    - ls -al
+    - npm install -g @angular/cli
+    - npm install
+    - ng build --configuration=production --base-href /$PROJECT_NAME/ 
   artifacts:
     paths:
-      - dist
+      - dist/$PROJECT_NAME/browser
+  cache:
+    paths:
+      - node_modules/
 
-deploy:
+pages:
   stage: deploy
+  dependencies:
+    - build_job
   script:
+    - mv dist/your-project-name/ public  # Move built files to 'public' for GitLab Pages
     - ssh -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no $SERVER_USERNAME@$SERVER_ADDRESS "mkdir -p $PROJECT_LOCATION/$PROJECT_NAME"
-    - scp -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no dist/$PROJECT_NAME/browser  $SERVER_USERNAME@$SERVER_ADDRESS:$PROJECT_LOCATION/$PROJECT_NAME
+    - scp -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no compose.yml  $SERVER_USERNAME@$SERVER_ADDRESS:$PROJECT_LOCATION/$PROJECT_NAME/compose.yml
+    
+  artifacts:
+    paths:
+      - public
+  only:
+    - master # Deploy only from the master branch
