@@ -26,6 +26,8 @@ deploy:
   stage: deploy
   dependencies:
     - build_job
+  before_script:
+    - chmod 400 $PRIVATE_SSH_KEY
   script:
     - mv dist/$PROJECT_NAME/browser public  # Move built files to 'public' for GitLab Pages
     - ssh -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no $SERVER_USERNAME@$SERVER_ADDRESS "mkdir -p $PROJECT_LOCATION/$PROJECT_NAME"
