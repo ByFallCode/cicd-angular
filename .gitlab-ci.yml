@@ -1,4 +1,4 @@
-image: node:20
+image: node:21
 variables:
   PROJECT_LOCATION: /var/www/test-cicd-angular
   PROJECT_NAME: test-cicd-angular
@@ -13,17 +13,19 @@ stages:
 build:
   stage: build
   before_script:
-    - npm install
+    - npm ci
   script:
     - npm run build
     - ls -al
   artifacts:
     paths:
-      - dist/test-cicd-angular/browser
+      - dist
 
 deploy:
   stage: deploy
   before_script:
-    - ls -al
+    -ls -al
+    - chmod 400 $PRIVATE_SSH_KEY
   script:
-    - ls -al
+    - ssh -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no $SERVER_USERNAME@$SERVER_ADDRESS "mkdir -p $PROJECT_LOCATION/$PROJECT_NAME"
+    - scp -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no dist/$PROJECT_NAME/browser  $SERVER_USERNAME@$SERVER_ADDRESS:$PROJECT_LOCATION/$PROJECT_NAME
