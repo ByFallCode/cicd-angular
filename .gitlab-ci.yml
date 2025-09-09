@@ -1,6 +1,6 @@
 image: node:20
 variables:
-  PROJECT_LOCATION: /var/www/test-cicd-angular
+  PROJECT_LOCATION: /var/www
   PROJECT_NAME: test-cicd-angular
   PROJECT_VERSION: latest
 
