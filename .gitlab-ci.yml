@@ -19,7 +19,7 @@ build:
     - ls -al
   artifacts:
     paths:
-      - dist
+      - dist/test-cicd-angular/browser
 
 deploy:
   stage: deploy
