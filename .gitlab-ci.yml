@@ -17,7 +17,7 @@ build_job:
     - ng build --configuration=production --base-href /$PROJECT_NAME/ 
   artifacts:
     paths:
-      - dist/$PROJECT_NAME/browser
+      - dist
   cache:
     paths:
       - node_modules/
@@ -31,7 +31,7 @@ deploy:
   script:
     - mv dist/$PROJECT_NAME/browser public  # Move built files to 'public' for GitLab Pages
     - ssh -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no $SERVER_USERNAME@$SERVER_ADDRESS "mkdir -p $PROJECT_LOCATION/$PROJECT_NAME"
-    - scp -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no -r dist/$PROJECT_NAME/browser  $SERVER_USERNAME@$SERVER_ADDRESS:$PROJECT_LOCATION/$PROJECT_NAME
+    - scp -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no -r dist  $SERVER_USERNAME@$SERVER_ADDRESS:$PROJECT_LOCATION/$PROJECT_NAME
     
   artifacts:
     paths:
