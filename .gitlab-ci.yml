@@ -13,9 +13,9 @@ stages:
 build:
   stage: build
   before_script:
-    - npm ci
+    - npm install
   script:
-    - npm run build
+    - ng build
     - ls -al
   artifacts:
     paths:
@@ -25,6 +25,5 @@ deploy:
   stage: deploy
   before_script:
     - ls -al
-    - chmod 400 $PRIVATE_SSH_KEY
   script:
     - ls -al
