@@ -22,14 +22,14 @@ build_job:
     paths:
       - node_modules/
 
-pages:
+deploy:
   stage: deploy
   dependencies:
     - build_job
   script:
-    - mv dist/your-project-name/ public  # Move built files to 'public' for GitLab Pages
+    - mv dist/$PROJECT_NAME/browser public  # Move built files to 'public' for GitLab Pages
     - ssh -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no $SERVER_USERNAME@$SERVER_ADDRESS "mkdir -p $PROJECT_LOCATION/$PROJECT_NAME"
-    - scp -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no compose.yml  $SERVER_USERNAME@$SERVER_ADDRESS:$PROJECT_LOCATION/$PROJECT_NAME/compose.yml
+    - scp -i $PRIVATE_SSH_KEY -o StrictHostKeyChecking=no dist/$PROJECT_NAME/browser  $SERVER_USERNAME@$SERVER_ADDRESS:$PROJECT_LOCATION/$PROJECT_NAME
     
   artifacts:
     paths:
